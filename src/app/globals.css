@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-c0: var(--c0);
+  --color-c1: var(--c1);
+  --color-c2: var(--c2);
+  --color-c3: var(--c3);
+  --color-ch: var(--ch);
+  --color-bd: var(--bd);
+  --color-bdh: var(--bdh);
+  --color-t0: var(--t0);
+  --color-t1: var(--t1);
+  --color-t2: var(--t2);
+  --color-ac: var(--ac);
+  --color-ac1: var(--ac1);
+  --color-ac2: var(--ac2);
+  --color-dg: var(--dg);
+  --color-dg1: var(--dg1);
+  --color-wn: var(--wn);
+  --color-wn1: var(--wn1);
+  --color-ring: var(--ring);
+  --font-sans: 'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'SF Mono', 'Cascadia Mono', 'Menlo', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Unlayered tokens: Tailwind @layer base would override @layer theme and break toggling. */
+:root {
+  color-scheme: light;
+  --c0: #fafafa;
+  --c1: #ffffff;
+  --c2: #f4f4f5;
+  --c3: #e4e4e7;
+  --ch: #f4f4f5;
+  --bd: #e4e4e7;
+  --bdh: #d4d4d8;
+  --t0: #09090b;
+  --t1: #52525b;
+  --t2: #71717a;
+  --ac: #16a34a;
+  --ac1: #dcfce7;
+  --ac2: #86efac;
+  --dg: #ef4444;
+  --dg1: #fee2e2;
+  --wn: #f59e0b;
+  --wn1: #fef3c7;
+  --ring: #86efac;
 }
+
+:root.dark {
+  color-scheme: dark;
+  --c0: #000000;
+  --c1: #0a0a0a;
+  --c2: #18181b;
+  --c3: #27272a;
+  --ch: #18181b;
+  --bd: #27272a;
+  --bdh: #3f3f46;
+  --t0: #ffffff;
+  --t1: #a1a1aa;
+  --t2: #71717a;
+  --ac: #22c55e;
+  --ac1: rgba(34, 197, 94, 0.15);
+  --ac2: rgba(34, 197, 94, 0.3);
+  --dg: #ef4444;
+  --dg1: rgba(239, 68, 68, 0.15);
+  --wn: #eab308;
+  --wn1: rgba(234, 179, 8, 0.15);
+  --ring: rgba(34, 197, 94, 0.4);
+}
+
+::selection { background: var(--ac2); color: var(--t0); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--c0);
+  color: var(--t0);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
+
+:root:not(.dark) .bg-c1 {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+}
+:root:not(.dark) header.bg-c1 {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02);
+}
+:root:not(.dark) .bg-c2 {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* Electron window drag region */
+header[data-drag-region] {
+  -webkit-app-region: drag;
+}
+header[data-drag-region] button,
+header[data-drag-region] a,
+header[data-drag-region] input,
+header[data-drag-region] select,
+header[data-drag-region] textarea,
+header[data-drag-region] [role="button"],
+header[data-drag-region] [data-no-drag],
+header[data-drag-region] [data-no-drag] * {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes toast-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
